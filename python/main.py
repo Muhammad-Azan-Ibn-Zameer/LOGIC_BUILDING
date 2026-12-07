@@ -438,3 +438,55 @@ def reverse_list(num_list , a=None , b=None):
 # reverse_list([1] )
 # reverse_list([1, 2, 1] )
 
+
+# 12. Merge multiple dictionaries, summing the values for keys that appear in more than one dictionary.
+# pattern : frequency map / accumulate into a dict
+# trick : loop over every dict's items, and add each value into result using get with a default of 0, so the first sighting of a key needs no special case
+# time O(N) : N is the total number of keys across all the dicts, one pass, each update constant
+# space O(K) : the result holds one entry per distinct key
+def merge_dict(*dicts):
+    result = {}
+    for d in dicts:
+        for (k,v )in d.items():
+            result[k] = result.get(k,0) + v 
+
+    return result
+
+# print(merge_dict({"a": 1, "b": 2}, {"b": 3, "c": 4}))
+# print(merge_dict({"apple": 5, "banana": 2}, {"banana": 3, "cherry": 7}, {"apple": 1, "cherry": 3}))
+# print(merge_dict({}, {}))
+# print(merge_dict({"a": 5}))
+# print(merge_dict({"a": 1.5, "b": 2}, {"a": 2.5, "b": -2}))
+
+#* 13. Write a function that takes a text block and returns a dictionary of word frequencies, ignoring punctuation.
+# pattern : frequency map (hash map counting)
+# trick : delete punctuation with translate, lowercase, split on whitespace, then count each word with get and a default of 0
+# time O(n) : n is the number of characters. translate, lower, and split each pass once, and counting is one pass over the words
+# space O(n) : the cleaned copy of the text and the word list both scale with the text, plus O(k) for the dict of k distinct words
+import string
+def create_dict(text:str):
+    result = {}
+    #* to remove punctuations
+    table = str.maketrans("" ,"" , string.punctuation)
+    new_text = text.translate(table) # it removes what is in ( string.punctuation) from the text
+
+    list_text = new_text.lower().split()
+
+
+    for i in list_text:
+        result[i] = result.get(i,0) + 1
+
+    return result
+
+# print(create_dict("Hello,    world! This is a test. Hello again."))
+# print(create_dict("a()*$*$*#@BAZAN H A a Hi hi Hi"))
+# print(create_dict("Hello, world! Hello, Python."))
+# print(create_dict(" lots of spaces " "" "...!!!???"))
+# print(create_dict("line one\nline two"))
+# print(create_dict("...!!!???"))
+
+
+
+
+
+
