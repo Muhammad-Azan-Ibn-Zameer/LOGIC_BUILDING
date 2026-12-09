@@ -497,10 +497,9 @@ def group_anagrams(list):
     for i in list:
         sorted_word = "".join(sorted(i))
         store[sorted_word] =  store.get(sorted_word , []) + [i]
-        return store
+    return [*store.values()]
 
-
-# group_anagrams(["eat", "tea", "tan", "ate", "nat", "bat"])
+# print(group_anagrams(["eat", "tea", "tan", "ate", "nat", "bat"]))
 
 
 #* 15. Find the symmetric difference of two sets (elements in either set, but not both) using dictionary logic.
@@ -528,4 +527,38 @@ def find_symmetric_diff(set1 , set2):
 # print(find_symmetric_diff({1, "1"}, {1, 2}   ))
 # print(find_symmetric_diff({-1, 0, 5}, {5, 8}    ))
 
+#* 16. Invert a dictionary, but if multiple keys have the same value, group the original keys in a list under the new key.
 
+# pattern : grouping with a dict (key = the original value, bucket = list of original keys)
+# trick : first pass builds a list for every value, so the first key and later keys go through one line. Second pass replaces each one-item list with its bare key,
+#  as the question asks. A list in the result always means several keys, because dict keys can't be lists
+# time O(n) : one pass over the items and one pass over the result, each step is constant on average
+# space O(n) : the result holds every original key once, plus a list for each distinct value
+def invert_dict(dicts):
+    result = {}
+    for (k,v) in dicts.items():
+        result.setdefault(v,[]).append(k)
+
+    for k in result:
+        if len(result[k]) == 1:
+            result[k] = result[k][0]
+
+    print(result)
+# invert_dict({"a": 1, "b": 2, "c": 3})
+# invert_dict({"x": "red", "y": "blue", "z": "red", "w": "red"})
+# invert_dict({"a": 5, "b": 5, "c": 5})
+# invert_dict({"ab": 1, "cd": 1 })
+
+#* 17. Write a dictionary comprehension that maps characters in a string to their ASCII values.
+# pattern : dict comprehension
+# trick : {key: value for item in iterable}, with ord(char) as the value. Repeated characters rewrite the same pair, so the dict holds each distinct character once
+# time O(n) : one pass over the string, ord and dict insertion are constant
+# space O(k) : one entry per distinct character, at most n
+def dict_comprehension(val):
+    comprehension = {x : ord(x) for x in val}
+    return comprehension
+
+print(dict_comprehension("Azan"))
+
+
+# x,red
