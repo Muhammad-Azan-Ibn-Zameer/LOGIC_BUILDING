@@ -487,6 +487,45 @@ def create_dict(text:str):
 
 
 
+#* 14 Group an list of strings into anagrams (e.g., `["eat", "tea", "tan", "ate", "nat", "bat"]`).
 
+def group_anagrams(list):
+    if len(list) == 0:
+        return False
+    
+    store = {}
+    for i in list:
+        sorted_word = "".join(sorted(i))
+        store[sorted_word] =  store.get(sorted_word , []) + [i]
+        return store
+
+
+# group_anagrams(["eat", "tea", "tan", "ate", "nat", "bat"])
+
+
+#* 15. Find the symmetric difference of two sets (elements in either set, but not both) using dictionary logic.
+
+def find_symmetric_diff(set1 , set2):
+    store = {}
+    new_set = set()
+    for i in set1:
+            store[i] = store.get(i ,0) + 1
+    for i in set2:
+         store[i] = store.get(i ,0) - 1
+
+    for i in store:
+       if store[i] != 0:
+           new_set.add(i)
+    return new_set
+
+
+
+
+# print(find_symmetric_diff({1, 2, 3, 4}, {3, 4, 5, 6} ))
+# print(find_symmetric_diff({"a", "b", "c"}, {"b", "c", "d"} ))
+# print(find_symmetric_diff(set(), {1, 2} ))
+# print(find_symmetric_diff(set(), set()    ))
+# print(find_symmetric_diff({1, "1"}, {1, 2}   ))
+# print(find_symmetric_diff({-1, 0, 5}, {5, 8}    ))
 
 
