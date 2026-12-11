@@ -558,7 +558,108 @@ def dict_comprehension(val):
     comprehension = {x : ord(x) for x in val}
     return comprehension
 
-print(dict_comprehension("Azan"))
+# print(dict_comprehension("Azan"))
 
 
-# x,red
+
+#* 17. Check if dictionary A is a subset of dictionary B (all keys and values match).
+
+# Pattern: iterate over the smaller dict (A) and look each item up in the bigger one (B)
+#          because A must be fully contained, so every item of A needs a check.
+# Trick:   sentinel object() as the .get() default, because it can never equal a real
+#          value, so "missing key" and "value is None" stay distinguishable.
+# Time:    O(len(a)), because we do one dict lookup (O(1) average) per item of A.
+# Space:   O(1), because we only add one sentinel object and copy nothing.
+def dict_sub_set(a ,b):
+    if (len(a) > len(b)):
+        return False
+    unique = object()
+    for (k,v) in a.items():
+       if (b.get(k ,  unique) != v):
+           return False
+    return True
+           
+
+# print(dict_sub_set({"a": 1, "c": 3} , {"a": 1, "b": 2, "c": 3, "d": 4} ))
+# print(dict_sub_set({"a": 1, "c": 99}, {"a": 1, "b": 2, "c": 3, "d": 4}))
+# print(dict_sub_set({"a": 1, "b": 2, "c": 3, "d": 4} , {"a": 1, "b": 2, "c": 3, "d": 4} ))
+# print(dict_sub_set({"a": 1, "b": 2, "c": 3, "d": 4, "e": 5}  , {"a": 1, "b": 2, "c": 3, "d": 4} ))
+# print(dict_sub_set({"a": 1, "z": 5}, {"a": 1, "b": 2, "c": 3, "d": 4}))
+# print(dict_sub_set({}, {"a": 1, "b": 2, "c": 3, "d": 4}))
+
+#* 18. Implement a cache function that uses a dictionary to store the results of a recursive Fibonacci sequence.
+# Pattern: memoization (top-down dynamic programming), recursion plus a dict of saved answers.
+# Trick:   check the cache first, and on a hit return cache[n] (the saved answer, not the key n).
+# Time:    O(n), because each value from 0 to n is computed once and every repeat is an O(1) lookup.
+# Space:   O(n), because the cache holds n+1 entries and the recursion stack goes n levels deep.
+cache = {}
+def fibonacci_seq(n):
+    if  n in cache:
+        return cache[n]
+    
+    if (n == 1):
+        cache[n] = n
+        return 1
+    
+    elif(n == 0):
+        cache[n] = n
+        return 0
+
+    left =  fibonacci_seq(n-1) 
+    right = fibonacci_seq(n-2)
+    print(left , right , "A")
+    result = left + right
+    cache[n] = result
+    return result
+
+# print(fibonacci_seq(10) , cache)
+
+
+
+
+#* 19. Convert a list of edges `[(1, 2), (2, 3), (1, 3)]` into an adjacency list (dictionary) for graph traversal.
+
+# pattern : adjacency list with a dict (grouping)
+# trick : for each edge (a, b), skip it if already stored, add b to a's list, and for an undirected graph also add a to b's list (once if a == b). Make sure every node ends up as a key, so a lookup never raises a KeyError
+# time O(E · d) : one pass over the E edges, and each duplicate check scans a neighbor list of up to d items (O(E) if neighbors are kept in a set)
+# space O(V + E) : one key per node, plus one list item per stored edge (twice as many for undirected)
+def grap_tarversal(edges_list):
+    result = {}
+
+    #* uni-directional
+    # for (k,v) in edges_list:
+    #     if (k in result) and (v in result[k]): #* to avoid duplicates
+    #         continue
+    #     result.setdefault(k,[]).append(v)
+    #     if(v not in result): #* if the values does not exists before then add it as empty bcz it has. not group
+    #         result[v] = []
+
+
+    #* bie-directionally converting a list of edges into an adjacency list dictionary means (each item of node connect with its neghbour undera key which both nodes share)
+    # for (k,v) in edges_list:
+    #     if (k in result) and (v in result[k]):
+    #         continue
+    #     result.setdefault(k,[]).append(v)
+    #     if k == v:
+    #         continue
+        # result.setdefault(v,[]).append(k)
+    print(result)
+    return result
+
+# grap_tarversal([(1, 2), (2, 3), (1, 3)]). 
+# grap_tarversal([(1, 2), (2, 3), (1, 3) , (1,2)])
+# grap_tarversal([(1, 2), (2, 3), (1, 3) , (1,2) ,(1,1)])
+
+
+#* 20. Write a function to sort a dictionary by its values rather than its keys.
+# pattern : sort with a key function
+# trick : sort the dict's items (key-value pairs), not the dict itself, with key=value of each pair, 
+# then rebuild a dict from the sorted pairs. Dicts keep insertion order, so the new dict stays sorted. 
+# Sort is stable, so ties keep their original order
+# time O(n log n) : sorting n pairs dominates, building the dict is O(n)
+# space O(n) : the list of pairs and the new dict each hold n entries
+def sort_dict_by_val(dicts, descending=False):
+    return dict(sorted(dicts.items() , key = lambda x : x[0] , reverse=descending))
+
+# print(sort_dict_by_val({"a": 3, "b": 1, "c": 2}))
+# print(sort_dict_by_val({"apple": 50, "banana": 20, "cherry": 35}))
