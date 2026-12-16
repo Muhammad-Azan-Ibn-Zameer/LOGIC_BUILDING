@@ -663,3 +663,86 @@ def sort_dict_by_val(dicts, descending=False):
 
 # print(sort_dict_by_val({"a": 3, "b": 1, "c": 2}))
 # print(sort_dict_by_val({"apple": 50, "banana": 20, "cherry": 35}))
+
+
+
+#* 21. Write a `@timer` decorator that prints the execution time of the function it decorates.
+
+
+import time
+def timer(fn):
+    def wrapper(*args , **kwargs):
+        start_time = time.perf_counter()
+        result = fn(*args ,**kwargs)
+        end_time = time.perf_counter() - start_time
+        print(f"{fn.__name__} took {end_time}s to execute")
+        return result
+    return wrapper
+
+@timer
+def heavy_cal():
+    for i in range(1000):
+       print("i = "  , i)
+    print("loop ended")
+
+# heavy_cal()
+
+
+@timer
+def add(a,b):
+    return a + b
+
+# print(add(10,12)) 
+
+
+
+#* 22. Create a `@retry(n)` decorator that will retry the function `n` times if it raises an Exception.
+
+# @retry(n=2) first calls retry(2), which returns decorator.
+# Python then applies decorator to your function: cal = decorator(cal).
+# decorator returns wrapper, so cal is now wrapper.
+# When you call cal(1, 2), you are really calling wrapper(1, 2), which calls the original fn.
+def retry(n):
+    if n < 0:
+        raise ValueError("n must be a positive number")
+    def decorator(fn):
+        def wrapper(*args , **kwargs):
+            last_error = None
+            for i in range(n+1):
+                try:
+                    print(f"trying loop {i} times" )
+                    result = fn(*args , **kwargs)
+                    return result
+                except Exception as e:
+                    last_error = e
+                   
+            raise last_error
+
+        return wrapper
+    return decorator
+
+
+@retry(n=2) #* this get called return the function which behaves as a decorator function
+def cal(a,b):
+    return a + b
+
+# print(cal(1,2))
+
+
+# @retry(n=-1)
+# @retry(n=0)
+@retry(n=2)
+def divide(a,b):
+   return  a / b
+
+# print("result1" ,  divide(0,2))
+# print("result2" , divide(2,0))
+
+
+
+
+
+
+
+
+
